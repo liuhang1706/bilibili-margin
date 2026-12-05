@@ -3,6 +3,7 @@ import { BILI, BILI_TIGHT } from './logo';
 export { BILI, BILI_TIGHT };
 import { createRenderer, endOf, frameAt, loadLogo, LOOKS, type Settings } from './engine';
 import { setMarkup } from '../../dom';
+import type { Accent } from '../../../shared/settings';
 
 /** B 站小电视（Simple Icons，CC0）——只取形状，颜色由主题给 */
 
@@ -24,17 +25,18 @@ function softwareGl(canvas: HTMLCanvasElement): boolean {
  * 首页开场：21st.dev「Glass Reveal」——一滴玻璃落下、铺成圆角方块，B 站小电视在玻璃边缘被折射出彩边，
  * 然后玻璃松开，留下图标，整层淡出露出首页。约 3.8 秒，点击 / 按键 / 滚轮立即跳过。
  */
-export function playIntro(parent: HTMLElement, theme: 'light' | 'dark'): Promise<void> {
+export function playIntro(parent: HTMLElement, theme: 'light' | 'dark', accent: Accent = 'classic'): Promise<void> {
   try { sessionStorage.setItem(SESSION_KEY, '1'); } catch { /* ignore */ }
   setIntroActive(true);
   const dark = theme === 'dark';
-  // 底色和首页画布一致，淡出时无缝接上
-  const bg = dark ? '#111112' : '#f5f4f1';
+  const claude = accent === 'claude';
+  // 底色和首页画布一致，淡出时无缝接上；Claude 大小姐用奶油纸色 / 陶土橙小电视
+  const bg = claude ? (dark ? '#1a1310' : '#f6efe4') : dark ? '#111112' : '#f5f4f1';
   const P: Settings = {
     ...LOOKS[dark ? 'dark' : 'light'],
     background: bg,
-    plateColor: dark ? '#1a1a1c' : '#ffffff',
-    logoColor: dark ? '#ffffff' : '#00aeec',
+    plateColor: claude ? (dark ? '#251c17' : '#fffbf4') : dark ? '#1a1a1c' : '#ffffff',
+    logoColor: claude ? (dark ? '#f2a98b' : '#b9582f') : dark ? '#ffffff' : '#00aeec',
     logoScale: 0.62,
     finalScale: dark ? 0.9 : 0.8,
     startZoom: 2.3,

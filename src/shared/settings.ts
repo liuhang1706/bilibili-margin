@@ -3,6 +3,10 @@ import { isGlassPreset, type GlassPreset } from './glass';
 import { clampWallpaperBlur, clampWallpaperRate, isWallpaperFit, isWallpaperRotate, type WallpaperFit, type WallpaperRotate } from './wallpaper';
 
 export type Theme = 'auto' | 'light' | 'dark';
+/** 强调色。claude 不只是换色：还会把画布、表面和文字换成奶油橙大小姐配色（见 appearance.ts / 01-base.css）。 */
+export type Accent = 'classic' | 'blue' | 'pink' | 'claude' | 'wallpaper';
+export const ACCENT_IDS: readonly Accent[] = ['classic', 'blue', 'pink', 'claude', 'wallpaper'];
+export const isAccent = (v: unknown): v is Accent => typeof v === 'string' && (ACCENT_IDS as readonly string[]).includes(v);
 export type ClassicSource = 'follow' | 'like' | 'coin' | 'fav';
 export const CLASSIC_SOURCES: readonly ClassicSource[] = ['follow', 'like', 'coin', 'fav'];
 
@@ -71,7 +75,7 @@ export interface Background {
 export interface Settings {
   enabled: boolean;
   theme: Theme;
-  accent: 'classic' | 'blue' | 'pink' | 'wallpaper';
+  accent: Accent;
   glass: 'soft' | 'liquid' | 'flat';
   /** 液态玻璃光学预设（仅 glass === 'liquid' 时生效）：Apple 极清 / 强折射棱镜 / 轻磨砂水滴 */
   glassPreset: GlassPreset;
@@ -340,7 +344,7 @@ function merge(raw: (Partial<Settings> & { autoUpdate?: unknown; palette?: unkno
     homeHide: Array.isArray(r.homeHide) ? HOME_BITS.filter((b) => r.homeHide!.includes(b)) : [],
     titleFont: r.titleFont === 'sans' ? 'sans' : 'serif',
     theme: r.theme === 'light' || r.theme === 'dark' ? r.theme : 'auto',
-    accent: r.accent === 'blue' || r.accent === 'pink' || r.accent === 'wallpaper' ? r.accent : 'classic',
+    accent: isAccent(r.accent) ? r.accent : 'classic',
     glass: r.glass === 'liquid' || r.glass === 'flat' ? r.glass : 'soft',
     glassPreset: isGlassPreset(r.glassPreset) ? r.glassPreset : 'clear',
     favColumns: r.favColumns === 2 || r.favColumns === 4 ? r.favColumns : 3,
@@ -456,7 +460,7 @@ export function sanitizeSettings(raw: unknown): Settings | null {
   if (typeof r.privacyExternal === 'boolean') out.privacyExternal = r.privacyExternal;
   if ((UPDATE_INTERVALS as readonly number[]).includes(r.updateInterval as number)) out.updateInterval = r.updateInterval as number;
   if (typeof r.searchHistory === 'boolean') out.searchHistory = r.searchHistory;
-  if (r.accent === 'classic' || r.accent === 'blue' || r.accent === 'pink' || r.accent === 'wallpaper') out.accent = r.accent;
+  if (isAccent(r.accent)) out.accent = r.accent;
   if (r.glass === 'soft' || r.glass === 'liquid' || r.glass === 'flat') out.glass = r.glass;
   if (isGlassPreset(r.glassPreset)) out.glassPreset = r.glassPreset;
   if (typeof r.uiEffects === 'boolean') out.uiEffects = r.uiEffects;

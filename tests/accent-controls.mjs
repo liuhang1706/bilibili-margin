@@ -32,16 +32,16 @@ try {
         document.body.prepend(box);
       }, route);
       // Change the setting while the same DOM stays mounted, including returning to classic.
-      for (const accent of ['classic', 'blue', 'pink', 'classic']) {
+      for (const accent of ['classic', 'blue', 'pink', 'claude', 'classic']) {
         await worker.evaluate(async accent => {
           const settings = (await chrome.storage.local.get('margin:settings'))['margin:settings'];
           await chrome.storage.local.set({ 'margin:settings': { ...settings, accent } });
         }, accent);
         await page.waitForFunction(accent => document.documentElement.style.getPropertyValue('--margin-primary') ===
-          ({ classic: '', blue: '#007da8', pink: '#b92f64' })[accent], accent);
+          ({ classic: '', blue: '#007da8', pink: '#b92f64', claude: '#b9582f' })[accent], accent);
         await page.waitForTimeout(250);
         const filled = accent === 'classic' ? (theme === 'light' ? 'rgb(23, 24, 26)' : 'rgb(237, 237, 238)')
-          : accent === 'blue' ? 'rgb(0, 125, 168)' : 'rgb(185, 47, 100)';
+          : accent === 'blue' ? 'rgb(0, 125, 168)' : accent === 'claude' ? 'rgb(185, 88, 47)' : 'rgb(185, 47, 100)';
         const foreground = accent === 'classic' ? (theme === 'light' ? 'rgb(245, 244, 241)' : 'rgb(17, 17, 18)') : 'rgb(255, 255, 255)';
         const selectors = route === 'watch' ? ['.follow-btn', '.follow-btn-inner'] : ['.vui_pagenation--btn.vui_button--active'];
         const failures = [];

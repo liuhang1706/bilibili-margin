@@ -194,6 +194,8 @@ export class WatchSkin {
     s = this.themeWriter.sync(s);
     this.app.dataset.glass = s.glass;
     this.app.dataset.glassPreset = s.glassPreset;
+    this.app.dataset.accent = s.accent;
+    this.bgApp.dataset.accent = s.accent;
     this.app.classList.toggle('margin-ui-still', !s.uiEffects);
     const prev = this.settings;
     this.settings = s;
@@ -235,7 +237,9 @@ export class WatchSkin {
     const t = this.resolved();
     document.documentElement.dataset.marginTheme = t;
     this.app.dataset.theme = t;
+    this.app.dataset.accent = this.settings.accent;
     this.bgApp.dataset.theme = t;
+    this.bgApp.dataset.accent = this.settings.accent;
     this.app.classList.toggle('margin-reduce', this.settings.reduceMotion);
     this.app.classList.toggle('margin-ui-still', !this.settings.uiEffects);
     document.documentElement.classList.toggle('margin-header-static', this.settings.headerStatic);

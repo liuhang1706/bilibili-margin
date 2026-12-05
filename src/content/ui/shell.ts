@@ -22,6 +22,7 @@ import { createContextMenu } from './context-menu';
 import { bindCardMenu } from './card-menu';
 import { mountCardPlayback } from './card-play';
 import { attachTakeoverScrollBridge } from './scroll-bridge';
+import { accentBackdrop } from '../appearance';
 import css from '../styles/index';
 import pagesCss from '../takeover.css?inline';
 
@@ -105,6 +106,7 @@ export class PageShell {
     s = this.themeWriter.sync(s);
     this.app.dataset.glass = s.glass;
     this.app.dataset.glassPreset = s.glassPreset;
+    this.app.dataset.accent = s.accent;
     this.app.classList.toggle('margin-ui-still', !s.uiEffects);
     const prev = this.settings;
     this.settings = s;
@@ -123,11 +125,12 @@ export class PageShell {
   private applyTheme(): void {
     const t = this.resolved();
     this.app.dataset.theme = t;
+    this.app.dataset.accent = this.settings.accent;
     this.app.dataset.bg = this.settings.bg.mode;
     this.app.classList.toggle('margin-reduce', this.settings.reduceMotion);
     this.app.classList.toggle('margin-ui-still', !this.settings.uiEffects);
     this.app.classList.toggle('header-static', this.settings.headerStatic);
-    document.documentElement.style.background = t === 'dark' ? '#111' : '#f5f4f1';
+    document.documentElement.style.background = accentBackdrop(this.settings.accent, t);
     this.sunMoon.set(t, !reducedMotion());
     this.bg.apply(this.settings.bg, t)
       .catch(() => console.warn('[MARGIN] 背景暂时不可用'))

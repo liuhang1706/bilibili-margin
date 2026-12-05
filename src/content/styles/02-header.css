@@ -12,6 +12,8 @@
 .brand { align-self: center; border-radius: 8px; }
 .brand .tv { display: block; width: 32px; height: 28px; color: #00aeec; transition: transform .3s var(--ease-spring); }
 .app[data-theme="dark"] .brand .tv { color: var(--ink); }
+/* Claude 大小姐：小电视跟着陶土橙 / 蜜桃色走，保留 B 站轮廓但不再跳蓝 */
+.app[data-accent="claude"] .brand .tv { color: var(--accent-text); }
 .brand .tv svg { display: block; width: 100%; height: 100%; }
 /* 小电视活眼睛（tv-eyes.ts）：画布盖在屏幕区，SVG 只剩机身 */
 .brand .tv.live { position: relative; }

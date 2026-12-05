@@ -47,6 +47,17 @@
   --canvas: #111112; --surface: #1a1a1c; --ink: #ededee; --muted: #b0b1b6; --faint: #8a8b90; --accent-text: var(--margin-accent-dark,#00aeec);
   --line: rgb(255 255 255 / .08); --chip: rgb(255 255 255 / .06); color-scheme: dark;
 }
+/* 强调色 Claude（大小姐）：奶油纸色画布 + 陶土橙 + 深可可墨色。
+   只覆盖表面与文字色；强调色本身来自 appearance.ts 写在 html 上的 --margin-* 变量。
+   下面两块的数值同时决定 watch.css 里换皮页的原生变量（那边另有一份，改色时两边一起改）。 */
+.app[data-accent="claude"]:not([data-theme="dark"]) {
+  --canvas: #f6efe4; --surface: #fffbf4; --ink: #38291f; --muted: #6e5749; --faint: #776354;
+  --line: rgb(56 41 31 / .10); --chip: rgb(56 41 31 / .055);
+}
+.app[data-accent="claude"][data-theme="dark"] {
+  --canvas: #1a1310; --surface: #251c17; --ink: #f5ebe1; --muted: #cbb7a7; --faint: #a08976;
+  --line: rgb(245 235 225 / .10); --chip: rgb(245 235 225 / .06);
+}
 * { box-sizing: border-box; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }

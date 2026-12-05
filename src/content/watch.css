@@ -57,6 +57,33 @@ html.margin-skin[data-margin-theme="dark"] {
   --brand_blue_thin: color-mix(in srgb,var(--brand_blue) 20%,var(--m-surface));
   color-scheme: dark;
 }
+/* 强调色 Claude（大小姐）：换皮页的原生 B 站变量也换成奶油纸色 / 陶土橙，
+   和 Shadow DOM 里 .app[data-accent="claude"]（01-base.css）保持同一套色值。 */
+html.margin-skin[data-margin-accent="claude"]:not([data-margin-theme="dark"]) {
+  --m-canvas: #f6efe4; --m-surface: #fffbf4; --m-ink: #38291f; --m-muted: #6e5749; --m-faint: #776354;
+  --m-line: rgb(56 41 31 / .10); --m-chip: rgb(56 41 31 / .055);
+
+  --bg1: #fffbf4; --bg2: #f6efe4; --bg3: #f0e6d8; --bg1_float: #fffdf8; --bg2_float: #f4ebde;
+  --bg1_rgb: 255, 251, 244;
+  --bili-comment-tag-color: #6e5749; --bili-comment-tag-bg: #f4ebde;
+  --text1: #38291f; --text2: #5b4839; --text3: #776354; --text4: #c9b6a3;
+  --line_light: #f0e6d8; --line_regular: #e8dbc9; --line_bold: #d8c6b1; --line_border: #d8c6b1;
+  --graph_white: #fffbf4; --graph_bg_thin: #f6efe4; --graph_bg_regular: #f0e6d8; --graph_bg_thick: #e8dbc9;
+  --graph_weak: #d8c6b1; --graph_medium: #8f7a66; --graph_icon: #5b4839;
+}
+html.margin-skin[data-margin-accent="claude"][data-margin-theme="dark"] {
+  --m-canvas: #1a1310; --m-surface: #251c17; --m-ink: #f5ebe1; --m-muted: #cbb7a7; --m-faint: #a08976;
+  --m-line: rgb(245 235 225 / .10); --m-chip: rgb(245 235 225 / .06);
+  --margin-duel-ink: var(--m-ink);
+
+  --bg1: #251c17; --bg2: #1a1310; --bg3: #30241d; --bg1_float: #2b211b; --bg2_float: #36281f;
+  --bg1_rgb: 37, 28, 23;
+  --bili-comment-tag-color: #b9a390; --bili-comment-tag-bg: #2a211b;
+  --text1: #f5ebe1; --text2: #cdb9a9; --text3: #a08976; --text4: #5f4c3f;
+  --line_light: #2b211b; --line_regular: #36281f; --line_bold: #48362a; --line_border: #48362a;
+  --graph_white: #251c17; --graph_bg_thin: #201814; --graph_bg_regular: #30241d; --graph_bg_thick: #36281f;
+  --graph_weak: #48362a; --graph_medium: #9d8672; --graph_icon: #bda997;
+}
 html.margin-skin body { background: var(--m-canvas) !important; color: var(--m-ink); }
 
 /* 顶栏：原生顶栏隐藏，换成 MARGIN 顶栏（#margin-watch-top，Shadow DOM）。

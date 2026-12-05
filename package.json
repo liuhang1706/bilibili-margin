@@ -24,6 +24,7 @@
     "test:message-loading": "node tests/message-loading.mjs",
     "test:header-surface": "node tests/header-surface.mjs",
     "test:vote-theme": "node tests/vote-theme.mjs",
+    "test:claude-theme": "node tests/claude-theme.mjs",
     "test:home-width": "node tests/home-width.mjs",
     "test:account-motion": "node tests/account-motion.mjs",
     "test:reported-issues": "node tests/reported-issues.mjs",

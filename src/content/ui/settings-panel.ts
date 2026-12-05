@@ -72,7 +72,7 @@ function buildSettingsPanel(sheet: SettingsPage, get: () => Settings, currentSha
       : choice === 'clear' ? { glass: 'liquid', glassPreset: 'clear' }
         : choice === 'prism' ? { glass: 'liquid', glassPreset: 'prism' }
           : { glass: 'soft', glassPreset: 'clear' };
-  const accent = segmented<Settings['accent']>([['classic','经典'],['blue','哔哩蓝'],['pink','哔哩粉'],['wallpaper','随壁纸']],s0.accent,(accent) => save({ accent }));
+  const accent = segmented<Settings['accent']>([['classic','经典'],['blue','哔哩蓝'],['pink','哔哩粉'],['claude','Claude'],['wallpaper','随壁纸']],s0.accent,(accent) => { save({ accent }); if (accent === 'claude') say('Claude 大小姐主题已启用'); });
   const glass = segmented<GlassChoice>([['soft','柔和磨砂'],['clear','Apple 极清'],['prism','强折射棱镜'],['flat','简洁平面']], glassChoiceOf(s0), (choice) => { save(glassPatch(choice)); paintDeps(); });
   const watch = toggle(s0.watch, '其他页面重设计', (v) => { save({ watch: v }); paintDeps(); });
   const preview = toggle(s0.hoverPreview, '悬停预览', (v) => save({ hoverPreview: v }));
@@ -725,7 +725,7 @@ function buildSettingsPanel(sheet: SettingsPage, get: () => Settings, currentSha
       h('button', { type: 'button', class: 'ghost small danger', onclick: resetAll }, '恢复默认')));
 
   sheet.section('appearance', '外观', '配色、质感、字体和背景。',
-    row('强调色', '按钮、选中态和关键数字的主题色', accent),
+    row('强调色', '按钮、选中态和关键数字的主题色；Claude 大小姐会同时铺一层奶油纸色与陶土橙的暖色表面', accent),
     row('界面质感', '柔和磨砂、Apple 极清、强折射棱镜或简洁平面', glass),
     row('封面悬停预览', '鼠标停留半秒后静音播放', preview),
     row('控件动效', '按钮、面板、三连和卡片过渡；背景与天气独立设置', effects),

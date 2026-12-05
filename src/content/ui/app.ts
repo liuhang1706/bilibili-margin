@@ -37,6 +37,7 @@ import { mountUpdateNotice } from './update-notice';
 import { mountUpdateReminder } from './update-reminder';
 import { attachNavigationGlass } from './navigation-glass';
 import { attachTakeoverScrollBridge } from './scroll-bridge';
+import { accentBackdrop } from '../appearance';
 
 type Tab = Settings['homeDefaultTab'];
 type Snap = { tab: Tab; items: Video[]; page: number; appIdx: BiliId; followOffset: string; done: boolean; batchStart: number };
@@ -115,7 +116,7 @@ export class MarginApp {
 
   update(s: Settings): void {
     s = this.themeWriter.sync(s);
-    if (this.app) { this.app.dataset.glass = s.glass; this.app.dataset.glassPreset = s.glassPreset; }
+    if (this.app) { this.app.dataset.glass = s.glass; this.app.dataset.glassPreset = s.glassPreset; this.app.dataset.accent = s.accent; }
     this.app.classList.toggle('margin-ui-still', !s.uiEffects);
     const prev = this.settings;
     this.settings = s;
@@ -151,6 +152,7 @@ export class MarginApp {
   private applyTheme(): void {
     const t = this.resolvedTheme();
     this.app.dataset.theme = t;
+    this.app.dataset.accent = this.settings.accent;
     this.app.dataset.bg = this.settings.bg.mode;
     this.app.dataset.cols = String(this.settings.cols || 'auto');
     this.app.dataset.homeWidth = this.settings.homeWidth;
@@ -402,10 +404,11 @@ export class MarginApp {
     if (shouldPlayIntro(this.settings.intro, this.settings.reduceMotion)) {
       // 开场引擎（WebGL，约 37KB）按需加载；加载前先用同色底板盖住首页，避免闪一下
       const theme = this.resolvedTheme();
-      const cover = h('div', { class: 'intro', role: 'presentation', style: `background:${theme === 'dark' ? '#111112' : '#f5f4f1'}` });
+      const accent = this.settings.accent;
+      const cover = h('div', { class: 'intro', role: 'presentation', style: `background:${accentBackdrop(accent, theme)}` });
       this.app.append(cover);
       setIntroActive(true);
-      import('./intro/intro').then((m) => { void m.playIntro(this.app, theme); requestAnimationFrame(() => cover.remove()); })
+      import('./intro/intro').then((m) => { void m.playIntro(this.app, theme, accent); requestAnimationFrame(() => cover.remove()); })
         .catch((e) => { console.error('[MARGIN] intro', e); cover.remove(); setIntroActive(false); });
     }
     let scrollT = 0;
